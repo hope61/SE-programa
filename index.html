@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>СИ разписание</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 <header>
@@ -21,12 +21,17 @@
       <button id="todayBtn" type="button">Днес</button>
       <button id="nextWeekBtn" type="button" aria-label="Следваща седмица">&rarr;</button>
     </div>
+    <nav class="nav" aria-label="Страници">
+      <a href="index.html" aria-current="page">Разписание</a>
+      <a href="resources.html">Ресурси</a>
+    </nav>
   </div>
 </header>
 <main>
   <div id="schedule"></div>
 </main>
-<script src="data/schedule.js"></script>
-<script src="js/app.js"></script>
+<script src="data/schedule.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
+<script src="js/track.js?v=5"></script>
 </body>
 </html>

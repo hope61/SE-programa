@@ -32,6 +32,7 @@ restart itself if nginx dies for some reason.
 index.html        the page
 css/style.css      all the styling
 js/app.js          week math + rendering logic
+resources.html     links page (edit data/resources.js to add links)
 data/schedule.js    THE ACTUAL SCHEDULE DATA — edit this if something's wrong
 ```
 

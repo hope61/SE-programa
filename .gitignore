@@ -1,1 +1,4 @@
 .DS_Store
+stats/__pycache__
+.htpasswd
+.env

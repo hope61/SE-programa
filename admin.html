@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Статистика</title>
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+<header>
+  <div class="controls">
+    <nav class="nav" aria-label="Страници">
+      <a href="index.html">Разписание</a>
+      <a href="resources.html">Ресурси</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div id="stats" class="stats">Зареждане…</div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const tile = (n, l) => `<div class="tile"><b>${n}</b><span>${l}</span></div>`;
+const PAGE_NAMES = { "/": "Разписание", "/resources.html": "Ресурси" };
+function bars(entries, fmt, wide) {
+  const max = Math.max(1, ...entries.map((e) => e[1]));
+  return entries.map(([k, v]) =>
+    `<div class="row${wide ? " wide" : ""}"><span class="k">${fmt ? fmt(k) : k}</span><span class="bar"><i style="width:${(v / max) * 100}%"></i></span><span class="v">${v}</span></div>`
+  ).join("");
+}
+function columns(entries, every, last) {
+  const max = Math.max(1, ...entries.map((e) => e[1]));
+  return `<div class="cols">${entries.map(([k, v, tip], i) =>
+    `<div class="col${i === last ? " now" : ""}" title="${tip || k}: ${v}">
+      <span class="n">${v || ""}</span>
+      <span class="b"><i style="height:${(v / max) * 100}%"></i></span>
+      <span class="l">${i % every === 0 || i === entries.length - 1 ? k : ""}</span>
+    </div>`).join("")}</div>`;
+}
+async function load() {
+  try {
+    const s = await (await fetch("/api/stats", { cache: "no-store" })).json();
+    $("#stats").innerHTML = `
+      <div class="tiles">
+        ${tile(s.total_views, "зареждания (общо)")}
+        ${tile(s.unique_total, "уникални браузъри")}
+        ${tile(s.ip_total, "уникални IP адреси")}
+        ${tile(s.today_views, "днес")}
+        ${tile(s.today_unique, "браузъри днес")}
+        ${tile(s.today_ip, "IP адреси днес")}
+        ${tile(s.week_views, "последни 7 дни")}
+        ${tile(s.week_unique, "браузъри (7 дни)")}
+        ${tile(s.week_ip, "IP адреси (7 дни)")}
+        ${tile(s.returning, "върнали се")}
+      </div>
+      <h2>Последни 30 дни</h2>${columns(s.days.map((d) => [d.day.slice(8) + "." + d.day.slice(5, 7), d.views, d.day]), 5, s.days.length - 1)}
+      <h2>Час от денонощието (30 дни)</h2>${columns(s.hours.map((v, h) => [String(h).padStart(2, "0"), v, String(h).padStart(2, "0") + ":00"]), 3, s.now_hour)}
+      <h2>Страници</h2>${bars(Object.entries(s.pages), (k) => PAGE_NAMES[k] || k, true)}
+      <h2>Устройства</h2>${bars(Object.entries(s.devices), null, true)}
+      <h2>Браузъри</h2>${bars(Object.entries(s.browsers), null, true)}
+      <p class="foot">От ${s.tracking_since || "—"} · часова зона ${s.tz} · IP адресите се пазят само като хеш</p>`;
+  } catch (e) {
+    $("#stats").textContent = "Няма данни (статистиката не работи).";
+  }
+}
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>
