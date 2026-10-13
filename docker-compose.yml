@@ -8,8 +8,10 @@ services:
       - stats
     ports:
       - "47821:80"
-    volumes:
-      - ./.htpasswd:/etc/nginx/.htpasswd:ro
+    environment:
+      # Admin login for /admin and /api/stats. Set in .env (see .env.example).
+      ADMIN_USER: ${ADMIN_USER:?set ADMIN_USER in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
     healthcheck:
       test: ["CMD", "wget", "-q", "-O-", "http://127.0.0.1/"]
       interval: 30s
