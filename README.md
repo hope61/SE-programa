@@ -7,6 +7,8 @@ week, Mon-Fri.
 
 It's literally static HTML/CSS/JS that reads from one data file. Runs anywhere.
 
+Demo: https://se-programa.dicki.org
+
 ## Running it
 
 **Quickest way (just open it):**
